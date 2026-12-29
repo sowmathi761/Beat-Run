@@ -140,6 +140,17 @@ export class EntityRenderer {
                 this._drawPulseGate(ctx, obs, theme, songTime, beatEnergy);
             }
 
+            if (obs.isFinale) {
+                ctx.save();
+                ctx.strokeStyle = theme.accent;
+                ctx.lineWidth = 2 + beatEnergy * 2;
+                ctx.globalAlpha = 0.55 + beatEnergy * 0.4;
+                ctx.beginPath();
+                ctx.roundRect(obs.x - obs.width * 0.5 - 5, obs.topY - 5, obs.width + 10, obs.height + 10, 8);
+                ctx.stroke();
+                ctx.restore();
+            }
+
             if (obs.hint) {
                 this._drawActionHint(ctx, obs.x, Math.max(85, obs.topY - 22), obs.hint, theme);
             }
