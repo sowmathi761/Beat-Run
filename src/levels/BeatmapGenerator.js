@@ -174,6 +174,22 @@ const PHRASE_TEMPLATES = {
             { beat: 7.0, yOffset: 24 },
         ],
     },
+    'final-finale': {
+        obstacles: [
+            { beat: 1.0, type: OBSTACLE_TYPES.DOUBLE_SPIKE, oscillateX: 16, oscillateSpeed: 5.0, isFinale: true },
+            { beat: 2.5, type: OBSTACLE_TYPES.OVERHEAD_LASER, oscillateAmp: 18, oscillateSpeed: 5.2, isFinale: true },
+            { beat: 4.0, type: OBSTACLE_TYPES.TALL_PILLAR, oscillateX: 14, oscillateSpeed: 5.0, isFinale: true },
+            { beat: 5.5, type: OBSTACLE_TYPES.OVERHEAD_LASER, oscillateAmp: 18, oscillateSpeed: 5.4, isFinale: true },
+            { beat: 7.0, type: OBSTACLE_TYPES.PULSE_GATE, oscillateX: 10, oscillateSpeed: 4.6, isFinale: true, hint: 'FINALE!' },
+        ],
+        orbs: [
+            { beat: 1.0, yOffset: 128 },
+            { beat: 2.5, yOffset: 24 },
+            { beat: 4.0, yOffset: 154 },
+            { beat: 5.5, yOffset: 24 },
+            { beat: 7.0, yOffset: 60 },
+        ],
+    },
 };
 
 export class BeatmapGenerator {
@@ -215,6 +231,8 @@ export class BeatmapGenerator {
                 templateName = 'slide-tunnel';
             } else if (includeIntro && cursorBeat === 24 && phrasePool.includes('dash-gate-drop')) {
                 templateName = 'dash-gate-drop';
+            } else if (track.difficultyRating === 4 && cursorBeat + 16 > endBeat && cursorBeat + 8 <= endBeat) {
+                templateName = 'final-finale';
             } else {
                 templateName = phrasePool[phraseIndex % phrasePool.length];
             }
@@ -233,6 +251,7 @@ export class BeatmapGenerator {
                         oscillateAmp: item.oscillateAmp || 0,
                         oscillateX: item.oscillateX || 0,
                         oscillateSpeed: item.oscillateSpeed || 4,
+                        isFinale: Boolean(item.isFinale),
                     }),
                 );
             }
