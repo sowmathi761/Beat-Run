@@ -419,14 +419,26 @@ class BeatRunnerGame {
                 obs.cleared = true;
                 this._incrementCombo();
                 const isSlide = obs.type === 'overhead_laser';
-                const pts = 50 * this._getMultiplier();
+                const streakBonus = Math.min(200, this._combo * SCORING.streakBonusPerCombo);
+                const pts = (50 + streakBonus) * this._getMultiplier();
                 this._score += pts;
                 this._particles.emitFloatingText(
                     this._player.x + 12,
                     this._player.y - (isSlide ? 56 : 86),
-                    isSlide ? `NICE SLIDE! +${pts}` : `NICE JUMP! +${pts}`,
+                    isSlide ? `CLEAN SLIDE! +${pts}` : `NICE JUMP! +${pts}`,
                     isSlide ? this._selectedTrack.theme.secondary : this._selectedTrack.theme.primary,
                 );
+                if (obs.isFinale && !this._obstacles.some((o) => o.isFinale && !o.cleared && !o.hit && !o.shattered && o !== obs)) {
+                    this._score += SCORING.finalClearBonus;
+                    this._particles.emitRing(this._player.x, this._player.y - 40, this._selectedTrack.theme.accent, 140);
+                    this._particles.emitBurst(this._player.x, this._player.y - 40, this._selectedTrack.theme.accent, 26, 360, 260);
+                    this._particles.emitFloatingText(
+                        this._player.x + 24,
+                        this._player.y - 120,
+                        `FINAL CLEAR! +${SCORING.finalClearBonus}`,
+                        this._selectedTrack.theme.accent,
+                    );
+                }
             }
 
             if (obs.isOffscreenLeft() || obs.shattered) {
