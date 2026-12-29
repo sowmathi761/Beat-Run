@@ -48,6 +48,8 @@ export const SCORING = Object.freeze({
     dashSmash: 150,
     onBeatBonus: 25,
     survivalPerBeat: 10,
+    streakBonusPerCombo: 10,
+    finalClearBonus: 1500,
     healEveryCombo: 25,
     multipliers: [
         { minCombo: 30, value: 4 },
