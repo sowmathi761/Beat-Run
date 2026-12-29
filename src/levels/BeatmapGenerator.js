@@ -158,6 +158,22 @@ const PHRASE_TEMPLATES = {
             { beat: 7.75, yOffset: 56 },
         ],
     },
+    'apex-gauntlet': {
+        obstacles: [
+            { beat: 1.0, type: OBSTACLE_TYPES.TALL_PILLAR, oscillateX: 16, oscillateSpeed: 4.5 },
+            { beat: 2.5, type: OBSTACLE_TYPES.OVERHEAD_LASER, oscillateAmp: 16, oscillateSpeed: 4.8 },
+            { beat: 4.0, type: OBSTACLE_TYPES.PULSE_GATE, oscillateX: 12, oscillateSpeed: 4.2 },
+            { beat: 5.5, type: OBSTACLE_TYPES.DOUBLE_SPIKE, oscillateX: 14, oscillateSpeed: 4.5 },
+            { beat: 7.0, type: OBSTACLE_TYPES.OVERHEAD_LASER, oscillateAmp: 16, oscillateSpeed: 5.0 },
+        ],
+        orbs: [
+            { beat: 1.0, yOffset: 152 },
+            { beat: 2.5, yOffset: 24 },
+            { beat: 4.0, yOffset: 56 },
+            { beat: 5.5, yOffset: 124 },
+            { beat: 7.0, yOffset: 24 },
+        ],
+    },
 };
 
 export class BeatmapGenerator {
