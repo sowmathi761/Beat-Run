@@ -7,12 +7,12 @@ const BUILTIN_TRACKS = [
     {
         id: 'neon-pulse',
         title: 'Neon Pulse',
-        subtitle: 'Synthwave Warmup',
-        bpm: 112,
-        durationBeats: 128,
-        difficulty: 'Chill',
+        subtitle: 'Beginner Jump & Slide Training',
+        bpm: 96,
+        durationBeats: 96,
+        difficulty: 'Training',
         difficultyRating: 1,
-        scrollSpeed: 430,
+        scrollSpeed: 360,
         theme: {
             primary: '#00f0ff',
             secondary: '#ff2e97',
@@ -23,7 +23,7 @@ const BUILTIN_TRACKS = [
         },
         progression: [36, 43, 40, 41],
         arpPattern: [0, 7, 12, 14, 12, 7, 10, 12],
-        phrases: ['groove-basic', 'orb-arc', 'slide-tunnel', 'groove-double', 'orb-wave'],
+        phrases: ['warmup-orbs', 'groove-basic', 'slide-tunnel', 'orb-wave'],
     },
     {
         id: 'cyber-drift',
