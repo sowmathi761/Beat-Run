@@ -287,9 +287,18 @@ class BeatRunnerGame {
             return;
         }
 
-        const speedScale = this._settings.endlessMode
-            ? Math.min(1.26, 1 + (this._endlessWave - 1) * 0.03)
-            : 1;
+        let speedScale = 1;
+        if (this._settings.endlessMode) {
+            speedScale = Math.min(1.26, 1 + (this._endlessWave - 1) * 0.03);
+        } else if (this._selectedTrack.difficultyRating >= 2) {
+            // Subtle beat-section speed surge on Level 2 & 3 (keeps musical timing exact)
+            const currentBeatPreview = this._sequencer.getCurrentBeat();
+            const inSurge = (currentBeatPreview >= 64 && currentBeatPreview < 96)
+                || (currentBeatPreview >= 128 && currentBeatPreview < 160);
+            if (inSurge) {
+                speedScale = this._selectedTrack.difficultyRating === 3 ? 1.12 : 1.08;
+            }
+        }
         const activeScrollSpeed = this._selectedTrack.scrollSpeed * speedScale;
 
         // 1. Handle gameplay inputs
