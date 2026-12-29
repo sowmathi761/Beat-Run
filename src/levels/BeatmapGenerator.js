@@ -131,8 +131,8 @@ const PHRASE_TEMPLATES = {
     'rapid-sync': {
         obstacles: [
             { beat: 1.5, type: OBSTACLE_TYPES.DOUBLE_SPIKE },
-            { beat: 3.75, type: OBSTACLE_TYPES.TALL_PILLAR },
-            { beat: 5.75, type: OBSTACLE_TYPES.OVERHEAD_LASER },
+            { beat: 3.75, type: OBSTACLE_TYPES.TALL_PILLAR, oscillateX: 14 },
+            { beat: 5.75, type: OBSTACLE_TYPES.OVERHEAD_LASER, oscillateAmp: 14 },
             { beat: 7.5, type: OBSTACLE_TYPES.PULSE_GATE },
         ],
         orbs: [
@@ -199,6 +199,7 @@ export class BeatmapGenerator {
                         type: item.type,
                         hint: showHints ? item.hint || null : null,
                         oscillateAmp: item.oscillateAmp || 0,
+                        oscillateX: item.oscillateX || 0,
                         oscillateSpeed: item.oscillateSpeed || 4,
                     }),
                 );
