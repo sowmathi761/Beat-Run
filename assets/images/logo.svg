@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" fill="none">
+  <defs>
+    <linearGradient id="beatGrad" x1="0" y1="0" x2="360" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="55%" stop-color="#6c63ff"/>
+      <stop offset="100%" stop-color="#ff2e97"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect x="4" y="10" width="52" height="52" rx="13" fill="#0f1530" stroke="url(#beatGrad)" stroke-width="2.5"/>
+    <path d="M12 40 H19 L25 25 L31 47 L37 21 L43 40 H49" stroke="url(#beatGrad)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="72" y="47" fill="#f5f8ff" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="32" font-weight="800" letter-spacing="3">
+    BEAT <tspan fill="url(#beatGrad)">RUNNER</tspan>
+  </text>
+</svg>

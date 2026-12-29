@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Beat Runner — A crisp 2D rhythm-synced neon runner built with HTML5 Canvas, CSS3, and modular ES6 JavaScript." />
+    <title>Beat Runner — 2D Rhythm Arcade</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="game-shell">
+        <div class="stage" id="game-stage">
+            <canvas id="game-canvas" aria-label="Beat Runner Game Canvas"></canvas>
+
+            <!-- In-Game HUD -->
+            <header class="hud hidden" id="hud">
+                <div class="hud-left">
+                    <div class="hud-shields" id="hud-shields" aria-label="Energy shields"></div>
+                    <div class="hud-track-meta">
+                        <span class="hud-track-name" id="hud-track-name">Neon Pulse</span>
+                        <span class="hud-bpm" id="hud-bpm">112 BPM</span>
+                    </div>
+                </div>
+
+                <div class="hud-center">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="hud-progress-fill"></div>
+                    </div>
+                    <div class="progress-meta">
+                        <span class="beat-dot" id="hud-beat-dot"></span>
+                        <span id="hud-progress-text">0%</span>
+                    </div>
+                </div>
+
+                <div class="hud-right">
+                    <div class="score-block">
+                        <span class="hud-score" id="hud-score">0</span>
+                        <div class="combo-row">
+                            <span class="hud-combo" id="hud-combo">0 COMBO</span>
+                            <span class="hud-mult" id="hud-mult">x1</span>
+                        </div>
+                    </div>
+                    <button type="button" class="icon-btn" id="btn-hud-mute" title="Toggle audio">🔊</button>
+                    <button type="button" class="icon-btn" id="btn-hud-pause" title="Pause (Esc / P)">⏸</button>
+                </div>
+            </header>
+
+            <!-- Touch / Pointer Action Pads (shown on touch devices & compact screens) -->
+            <div class="touch-controls hidden" id="touch-controls">
+                <button type="button" class="touch-btn touch-slide" id="btn-touch-slide">SLIDE</button>
+                <div class="touch-right-group">
+                    <button type="button" class="touch-btn touch-dash" id="btn-touch-dash">DASH</button>
+                    <button type="button" class="touch-btn touch-jump" id="btn-touch-jump">JUMP</button>
+                </div>
+            </div>
+
+            <!-- Main Menu / Track Select Overlay -->
+            <section class="overlay" id="menu-overlay" aria-label="Track Select Menu">
+                <div class="panel menu-panel">
+                    <div class="brand-header">
+                        <img src="assets/images/logo.svg" alt="Beat Runner" class="brand-logo" />
+                        <p class="brand-tagline">Ride the pulse. Time every jump, slide, and dash to the beat.</p>
+                    </div>
+
+                    <div class="track-grid" id="track-grid" role="radiogroup" aria-label="Select Track"></div>
+
+                    <div class="menu-options">
+                        <label class="toggle-chip">
+                            <input type="checkbox" id="toggle-endless" />
+                            <span>Endless Flow</span>
+                        </label>
+                        <label class="toggle-chip">
+                            <input type="checkbox" id="toggle-mute" />
+                            <span>Mute Audio</span>
+                        </label>
+                        <label class="toggle-chip">
+                            <input type="checkbox" id="toggle-motion" />
+                            <span>Reduced Motion</span>
+                        </label>
+                        <label class="volume-chip">
+                            <span>Vol</span>
+                            <input type="range" id="input-volume" min="0" max="100" value="75" aria-label="Master Volume" />
+                        </label>
+                    </div>
+
+                    <div class="menu-actions">
+                        <button type="button" class="primary-btn" id="btn-start">START RUN</button>
+                    </div>
+
+                    <footer class="controls-legend">
+                        <div class="control-item"><kbd>Space</kbd> / <kbd>W</kbd> / <kbd>↑</kbd> <span>Jump &amp; Double Jump</span></div>
+                        <div class="control-item"><kbd>S</kbd> / <kbd>↓</kbd> <span>Slide / Fast-Fall</span></div>
+                        <div class="control-item"><kbd>D</kbd> / <kbd>Shift</kbd> / <kbd>→</kbd> <span>Beat Dash (Smash Gates)</span></div>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- Pause Overlay -->
+            <section class="overlay hidden" id="pause-overlay" aria-label="Pause Menu">
+                <div class="panel compact-panel">
+                    <span class="modal-eyebrow">SYSTEM STANDBY</span>
+                    <h2 class="modal-title">PAUSED</h2>
+                    <div class="stack-actions">
+                        <button type="button" class="primary-btn" id="btn-resume">Resume Run</button>
+                        <button type="button" class="secondary-btn" id="btn-pause-restart">Restart Track</button>
+                        <button type="button" class="ghost-btn" id="btn-pause-menu">Track Select</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Victory / Game Over Overlay -->
+            <section class="overlay hidden" id="result-overlay" aria-label="Run Results">
+                <div class="panel result-panel">
+                    <div class="result-top">
+                        <div>
+                            <span class="result-badge" id="result-badge">STAGE COMPLETE</span>
+                            <h2 class="modal-title" id="result-title">SYNCHRONIZED!</h2>
+                            <p class="result-subtitle" id="result-subtitle">Neon Pulse • 112 BPM</p>
+                        </div>
+                        <div class="rank-wrap">
+                            <div class="rank-badge" id="result-rank" data-rank="S">S</div>
+                            <span class="new-best-pill hidden" id="result-new-best">NEW BEST!</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">SCORE</span>
+                            <strong class="stat-value" id="stat-score">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">ACCURACY</span>
+                            <strong class="stat-value" id="stat-accuracy">100%</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">MAX COMBO</span>
+                            <strong class="stat-value" id="stat-combo">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">PERFECT HITS</span>
+                            <strong class="stat-value" id="stat-perfect">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button type="button" class="primary-btn" id="btn-retry">Play Again</button>
+                        <button type="button" class="secondary-btn" id="btn-result-menu">Track Select</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Helpful notice if opened directly via file:// where ES modules are blocked by CORS -->
+            <section class="overlay hidden" id="file-protocol-warning" aria-label="Local Server Notice">
+                <div class="panel compact-panel">
+                    <span class="modal-eyebrow">LOCAL SERVER REQUIRED</span>
+                    <h2 class="modal-title">Serve Over HTTP</h2>
+                    <p class="brand-tagline">
+                        Modern ES Modules require a local web server instead of <code>file://</code>.
+                        Run <code>python -m http.server 8080</code> or VS Code Live Server in this folder, then open
+                        <code>http://localhost:8080</code>.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        if (window.location.protocol === 'file:') {
+            document.getElementById('menu-overlay').classList.add('hidden');
+            document.getElementById('file-protocol-warning').classList.remove('hidden');
+        }
+    </script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
