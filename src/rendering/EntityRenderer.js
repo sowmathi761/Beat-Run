@@ -1,10 +1,75 @@
-import { GAME_WIDTH, GROUND_Y, OBSTACLE_TYPES } from '../config/constants.js';
+import { GAME_WIDTH, GROUND_Y, OBSTACLE_TYPES, PLAYER_X } from '../config/constants.js';
 
 /**
  * Renders beat orbs, rhythmic hazards, the articulated runner silhouette,
  * and particle / shockwave / floating text effects.
  */
 export class EntityRenderer {
+    /**
+     * Draw approaching beat-signal timing indicators (JUMP / SLIDE / DASH)
+     * synchronized to each obstacle's musical targetTime.
+     * @param {CanvasRenderingContext2D} ctx
+     * @param {Array<import('../entities/Obstacle.js').Obstacle>} obstacles
+     * @param {object} track
+     * @param {number} songTime
+     * @param {number} beatEnergy
+     */
+    renderBeatSignals(ctx, obstacles, track, songTime, beatEnergy) {
+        const beatDuration = 60 / track.bpm;
+        const lookahead = beatDuration * 2.2;
+        const theme = track.theme;
+
+        ctx.save();
+        for (const obs of obstacles) {
+            if (obs.shattered || obs.hit) continue;
+            const timeUntil = obs.targetTime - songTime;
+            if (timeUntil <= 0 || timeUntil > lookahead) continue;
+
+            const progress = 1 - timeUntil / lookahead; // 0 = far, 1 = on beat line
+            const isSlide = obs.type === OBSTACLE_TYPES.OVERHEAD_LASER;
+            const isDash = obs.type === OBSTACLE_TYPES.PULSE_GATE;
+            const color = isDash ? theme.accent : isSlide ? theme.secondary : theme.primary;
+            const label = isDash ? '» DASH' : isSlide ? '▼ SLIDE' : '▲ JUMP';
+            const markerY = isSlide ? GROUND_Y - 122 : isDash ? GROUND_Y - 96 : GROUND_Y - 148;
+
+            // Approaching beacon marker floating above the obstacle rail
+            const alpha = Math.min(1, 0.35 + progress * 0.65);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = 'rgba(8, 12, 30, 0.82)';
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.6 + (progress > 0.72 ? beatEnergy * 1.2 : 0);
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 8 + progress * 10;
+
+            const pillW = 74;
+            const pillH = 22;
+            const drawX = Math.max(PLAYER_X + 18, Math.min(GAME_WIDTH - 48, obs.x));
+            ctx.beginPath();
+            ctx.roundRect(drawX - pillW * 0.5, markerY - pillH * 0.5, pillW, pillH, 999);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = color;
+            ctx.font = '800 11px system-ui, -apple-system, Segoe UI, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, drawX, markerY + 0.5);
+
+            // Closing timing ring anchored on the player's beat line for the nearest hazard
+            if (timeUntil <= beatDuration * 1.15) {
+                const ringProgress = 1 - timeUntil / (beatDuration * 1.15);
+                const outerR = 46 - ringProgress * 26;
+                ctx.globalAlpha = 0.28 + ringProgress * 0.65;
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(PLAYER_X, GROUND_Y - 34, Math.max(14, outerR), 0, Math.PI * 2);
+                ctx.stroke();
+            }
+        }
+        ctx.restore();
+    }
+
     /**
      * @param {CanvasRenderingContext2D} ctx
      * @param {Array<import('../entities/BeatOrb.js').BeatOrb>} orbs

@@ -99,6 +99,7 @@ export class Renderer {
 
         this._entities.renderOrbs(ctx, scene.orbs, scene.track.theme, scene.songTime, scene.beatEnergy);
         this._entities.renderObstacles(ctx, scene.obstacles, scene.track.theme, scene.songTime, scene.beatEnergy);
+        this._entities.renderBeatSignals(ctx, scene.obstacles, scene.track, scene.songTime, scene.beatEnergy);
         this._entities.renderPlayer(ctx, scene.player, scene.track.theme, scene.multiplier);
         this._entities.renderParticles(ctx, scene.particles);
 
