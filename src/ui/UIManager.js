@@ -13,10 +13,13 @@ export class UIManager {
 
         this._hud = document.getElementById('hud');
         this._shieldsEl = document.getElementById('hud-shields');
+        this._levelBadgeEl = document.getElementById('hud-level-badge');
         this._trackLabelEl = document.getElementById('hud-track-name');
         this._bpmLabelEl = document.getElementById('hud-bpm');
+        this._playerStatusEl = document.getElementById('hud-player-status');
         this._progressFillEl = document.getElementById('hud-progress-fill');
         this._progressTextEl = document.getElementById('hud-progress-text');
+        this._timerEl = document.getElementById('hud-timer');
         this._beatDotEl = document.getElementById('hud-beat-dot');
         this._scoreEl = document.getElementById('hud-score');
         this._comboEl = document.getElementById('hud-combo');
@@ -43,6 +46,7 @@ export class UIManager {
         this._resultBadge = document.getElementById('result-badge');
         this._resultTitle = document.getElementById('result-title');
         this._resultSubtitle = document.getElementById('result-subtitle');
+        this._resultFeedback = document.getElementById('result-feedback');
         this._resultRank = document.getElementById('result-rank');
         this._resultNewBest = document.getElementById('result-new-best');
         this._statScore = document.getElementById('stat-score');
@@ -139,8 +143,21 @@ export class UIManager {
      * @param {object} hudState
      */
     updateHUD(hudState) {
+        if (this._levelBadgeEl) {
+            this._levelBadgeEl.textContent = `LVL ${hudState.levelNumber}/${hudState.totalLevels}`;
+        }
         if (this._trackLabelEl) this._trackLabelEl.textContent = hudState.trackTitle;
         if (this._bpmLabelEl) this._bpmLabelEl.textContent = `${hudState.bpm} BPM`;
+        if (this._playerStatusEl) {
+            this._playerStatusEl.textContent = hudState.playerState.toUpperCase();
+            this._playerStatusEl.dataset.state = hudState.playerState;
+        }
+        if (this._timerEl) {
+            const totalSec = Math.max(0, Math.floor(hudState.elapsedSec || 0));
+            const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+            const secs = String(totalSec % 60).padStart(2, '0');
+            this._timerEl.textContent = `${mins}:${secs}`;
+        }
 
         if (this._shieldsEl) {
             const pips = this._shieldsEl.children;
@@ -197,7 +214,17 @@ export class UIManager {
             this._resultTitle.textContent = isVictory ? 'SYNCHRONIZED!' : 'RUN INTERRUPTED';
         }
         if (this._resultSubtitle) {
-            this._resultSubtitle.textContent = `${summary.trackTitle} • ${summary.endlessMode ? 'Endless Flow' : `${summary.bpm} BPM`}`;
+            this._resultSubtitle.textContent = `Level ${summary.levelNumber}: ${summary.trackTitle} • ${summary.endlessMode ? 'Endless Flow' : `${summary.bpm} BPM`}`;
+        }
+        if (this._resultFeedback) {
+            const messages = {
+                S: 'Flawless rhythm mastery! You stayed locked to every beat.',
+                A: 'Awesome flow! Just a few tight hits away from Rank S.',
+                B: 'Solid run! Watch the approaching beat rings for higher accuracy.',
+                C: 'Good effort! Try timing jumps and slides with the beat pulse.',
+                D: 'Keep practicing! Level 1 Training helps build your rhythm.',
+            };
+            this._resultFeedback.textContent = messages[summary.rank] || messages.D;
         }
         if (this._resultRank) {
             this._resultRank.textContent = summary.rank;

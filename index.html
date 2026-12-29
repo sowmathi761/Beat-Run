@@ -18,8 +18,14 @@
                 <div class="hud-left">
                     <div class="hud-shields" id="hud-shields" aria-label="Energy shields"></div>
                     <div class="hud-track-meta">
-                        <span class="hud-track-name" id="hud-track-name">Neon Pulse</span>
-                        <span class="hud-bpm" id="hud-bpm">112 BPM</span>
+                        <div class="hud-level-row">
+                            <span class="hud-level-badge" id="hud-level-badge">LVL 1</span>
+                            <span class="hud-track-name" id="hud-track-name">Neon Pulse</span>
+                        </div>
+                        <div class="hud-sub-meta">
+                            <span class="hud-bpm" id="hud-bpm">96 BPM</span>
+                            <span class="hud-status-pill" id="hud-player-status">RUNNING</span>
+                        </div>
                     </div>
                 </div>
 
@@ -30,6 +36,7 @@
                     <div class="progress-meta">
                         <span class="beat-dot" id="hud-beat-dot"></span>
                         <span id="hud-progress-text">0%</span>
+                        <span class="hud-timer" id="hud-timer">00:00</span>
                     </div>
                 </div>
 
@@ -123,7 +130,8 @@
                         <div>
                             <span class="result-badge" id="result-badge">STAGE COMPLETE</span>
                             <h2 class="modal-title" id="result-title">SYNCHRONIZED!</h2>
-                            <p class="result-subtitle" id="result-subtitle">Neon Pulse • 112 BPM</p>
+                            <p class="result-subtitle" id="result-subtitle">Neon Pulse • 96 BPM</p>
+                            <p class="result-feedback" id="result-feedback">Keep practicing the rhythm!</p>
                         </div>
                         <div class="rank-wrap">
                             <div class="rank-badge" id="result-rank" data-rank="S">S</div>

@@ -257,7 +257,7 @@ export class BackgroundRenderer {
 
             // Subtle tick along the top rail
             ctx.fillStyle = isDownbeat ? theme.primary : this._withAlpha(theme.primary, 0.45);
-            ctx.fillRect(x - 1.5, GROUND_Y - (isDownbeat ? 8 : 4), 3, isDownbeat ? 8 : 4);
+            ctx.fillRect(x - 1.5, GROUND_Y - (isDownbeat ? 10 : 5), 3, isDownbeat ? 10 : 5);
         }
 
         // Main neon ground rail

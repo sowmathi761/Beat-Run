@@ -455,9 +455,15 @@ class BeatRunnerGame {
         }
 
         // 7. Update HUD
+        const allTracks = this._catalog.getAll();
+        const levelNumber = Math.max(1, allTracks.findIndex((t) => t.id === this._selectedTrack.id) + 1);
         this._ui.updateHUD({
+            levelNumber,
+            totalLevels: allTracks.length,
             trackTitle: this._selectedTrack.title,
             bpm: this._selectedTrack.bpm,
+            playerState: this._player.state,
+            elapsedSec: songTime,
             health: this._player.health,
             progress: currentBeat / this._selectedTrack.durationBeats,
             currentBeat,
@@ -571,8 +577,11 @@ class BeatRunnerGame {
             rank,
         });
 
+        const allTracks = this._catalog.getAll();
+        const levelNumber = Math.max(1, allTracks.findIndex((t) => t.id === this._selectedTrack.id) + 1);
         this._ui.showResults({
             victory,
+            levelNumber,
             trackTitle: this._selectedTrack.title,
             bpm: this._selectedTrack.bpm,
             endlessMode: this._settings.endlessMode,
