@@ -277,6 +277,7 @@ class BeatRunnerGame {
 
         if (this._state === GAME_STATES.MENU) {
             this._sequencer.updateIdlePreview(dt, now / 1000);
+            this._player.updateIdle(dt, this._sequencer.getBeatEnergy());
             this._particles.update(dt);
             return;
         }

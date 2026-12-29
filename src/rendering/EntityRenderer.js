@@ -412,9 +412,78 @@ export class EntityRenderer {
             return;
         }
 
-        const stride = player.onGround ? Math.sin(player.runCycle) : 0.75;
-        const lift = player.onGround ? Math.abs(Math.cos(player.runCycle)) * 4 : 0;
-        const lean = player.dashing ? 0.34 : 0.16;
+        if (player.state === 'idle') {
+            // Upright relaxed breathing idle stance
+            const bob = Math.sin(player.idleTime * 4.2) * 2.5;
+            const armSway = Math.sin(player.idleTime * 2.8) * 3;
+
+            // Back leg
+            ctx.strokeStyle = secondary;
+            ctx.lineWidth = 6;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-4, -26 - bob);
+            ctx.lineTo(-8, -13 - bob * 0.5);
+            ctx.lineTo(-10, -2);
+            ctx.stroke();
+
+            // Front leg
+            ctx.strokeStyle = activeColor;
+            ctx.beginPath();
+            ctx.moveTo(4, -26 - bob);
+            ctx.lineTo(8, -13 - bob * 0.5);
+            ctx.lineTo(9, -2);
+            ctx.stroke();
+
+            // Back arm
+            ctx.strokeStyle = '#6f7cff';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(-6, -46 - bob);
+            ctx.lineTo(-12 + armSway * 0.5, -31 - bob);
+            ctx.stroke();
+
+            // Torso
+            ctx.fillStyle = activeColor;
+            ctx.strokeStyle = '#f2fbff';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.roundRect(-10, -51 - bob, 20, 26, 6);
+            ctx.fill();
+            ctx.stroke();
+
+            // Front arm
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(6, -46 - bob);
+            ctx.lineTo(12 - armSway * 0.5, -31 - bob);
+            ctx.stroke();
+
+            // Head & glowing visor
+            ctx.fillStyle = '#edf8ff';
+            ctx.strokeStyle = activeColor;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(1, -61 - bob, 9.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#080e24';
+            ctx.fillRect(-1, -64 - bob, 11, 5);
+            ctx.fillStyle = activeColor;
+            ctx.fillRect(1, -62.5 - bob, 8, 2);
+
+            ctx.restore();
+            return;
+        }
+
+        const isJumping = player.state === 'jumping';
+        const rising = isJumping && player.vy < 0;
+        const stride = isJumping ? (rising ? 0.95 : -0.65) : Math.sin(player.runCycle);
+        const lift = isJumping ? (rising ? 8 : 3) : Math.abs(Math.cos(player.runCycle)) * 4;
+        const lean = player.dashing ? 0.34 : isJumping ? (rising ? 0.08 : 0.24) : 0.18;
 
         ctx.rotate(lean);
 
