@@ -31,6 +31,7 @@ export class UIManager {
         this._trackGrid = document.getElementById('track-grid');
         this._endlessToggle = document.getElementById('toggle-endless');
         this._menuMuteToggle = document.getElementById('toggle-mute');
+        this._menuSoundBtn = document.getElementById('btn-menu-sound');
         this._motionToggle = document.getElementById('toggle-motion');
         this._volumeSlider = document.getElementById('input-volume');
         this._startBtn = document.getElementById('btn-start');
@@ -223,10 +224,16 @@ export class UIManager {
      * @param {boolean} muted
      */
     _syncMuteIcon(muted) {
-        if (!this._muteBtn) return;
-        this._muteBtn.textContent = muted ? '🔇' : '🔊';
-        this._muteBtn.setAttribute('aria-label', muted ? 'Unmute audio' : 'Mute audio');
-        this._muteBtn.classList.toggle('muted', muted);
+        if (this._muteBtn) {
+            this._muteBtn.textContent = muted ? '🔇' : '🔊';
+            this._muteBtn.setAttribute('aria-label', muted ? 'Unmute audio' : 'Mute audio');
+            this._muteBtn.classList.toggle('muted', muted);
+        }
+        if (this._menuSoundBtn) {
+            this._menuSoundBtn.textContent = muted ? '🔇 SOUND OFF' : '🔊 SOUND ON';
+            this._menuSoundBtn.setAttribute('aria-pressed', String(muted));
+            this._menuSoundBtn.classList.toggle('muted', muted);
+        }
     }
 
     _bindEvents() {
@@ -241,6 +248,10 @@ export class UIManager {
 
         this._menuMuteToggle?.addEventListener('change', (e) => {
             this._callbacks.onToggleMute?.(e.target.checked);
+        });
+
+        this._menuSoundBtn?.addEventListener('click', () => {
+            this._callbacks.onToggleMute?.();
         });
 
         this._motionToggle?.addEventListener('change', (e) => {
