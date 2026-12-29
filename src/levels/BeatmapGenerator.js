@@ -76,7 +76,7 @@ const PHRASE_TEMPLATES = {
     'double-hop': {
         obstacles: [
             { beat: 2.0, type: OBSTACLE_TYPES.TALL_PILLAR },
-            { beat: 5.5, type: OBSTACLE_TYPES.OVERHEAD_LASER },
+            { beat: 5.5, type: OBSTACLE_TYPES.OVERHEAD_LASER, oscillateAmp: 10 },
         ],
         orbs: [
             { beat: 1.5, yOffset: 112 },
@@ -118,7 +118,7 @@ const PHRASE_TEMPLATES = {
     'low-high-mix': {
         obstacles: [
             { beat: 1.5, type: OBSTACLE_TYPES.SPIKE },
-            { beat: 4.0, type: OBSTACLE_TYPES.OVERHEAD_LASER },
+            { beat: 4.0, type: OBSTACLE_TYPES.OVERHEAD_LASER, oscillateAmp: 12 },
             { beat: 6.5, type: OBSTACLE_TYPES.PULSE_GATE },
         ],
         orbs: [
@@ -198,6 +198,8 @@ export class BeatmapGenerator {
                         targetTime: beat * beatDuration,
                         type: item.type,
                         hint: showHints ? item.hint || null : null,
+                        oscillateAmp: item.oscillateAmp || 0,
+                        oscillateSpeed: item.oscillateSpeed || 4,
                     }),
                 );
             }

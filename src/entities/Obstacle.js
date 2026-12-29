@@ -45,9 +45,9 @@ const OBSTACLE_SPECS = Object.freeze({
 
 export class Obstacle {
     /**
-     * @param {{ beat: number, targetTime: number, type: string, hint?: string | null }} config
+     * @param {{ beat: number, targetTime: number, type: string, hint?: string | null, oscillateAmp?: number, oscillateSpeed?: number }} config
      */
-    constructor({ beat, targetTime, type, hint = null }) {
+    constructor({ beat, targetTime, type, hint = null, oscillateAmp = 0, oscillateSpeed = 4 }) {
         this.beat = beat;
         this.targetTime = targetTime;
         this.type = type;
@@ -56,15 +56,19 @@ export class Obstacle {
         const spec = OBSTACLE_SPECS[type] || OBSTACLE_SPECS[OBSTACLE_TYPES.SPIKE];
         this.width = spec.width;
         this.height = spec.height;
-        this.bottomY = GROUND_Y - spec.yBottomOffset;
+        this.baseBottomY = GROUND_Y - spec.yBottomOffset;
+        this.bottomY = this.baseBottomY;
         this.topY = this.bottomY - this.height;
         this.hitboxScaleX = spec.hitboxScaleX;
         this.hitboxScaleY = spec.hitboxScaleY;
         this.destructibleByDash = spec.destructibleByDash;
+        this.oscillateAmp = oscillateAmp;
+        this.oscillateSpeed = oscillateSpeed;
 
         this.x = PLAYER_X + 2000;
         this.hit = false;
         this.shattered = false;
+        this.cleared = false;
     }
 
     /**
@@ -74,6 +78,11 @@ export class Obstacle {
      */
     updatePosition(songTime, scrollSpeed) {
         this.x = PLAYER_X + (this.targetTime - songTime) * scrollSpeed;
+        if (this.oscillateAmp > 0) {
+            const offset = Math.sin(songTime * this.oscillateSpeed + this.beat) * this.oscillateAmp;
+            this.bottomY = this.baseBottomY - Math.abs(offset);
+            this.topY = this.bottomY - this.height;
+        }
     }
 
     /**

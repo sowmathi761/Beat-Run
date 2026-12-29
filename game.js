@@ -402,6 +402,20 @@ class BeatRunnerGame {
                 }
             }
 
+            if (!obs.hit && !obs.shattered && !obs.cleared && obs.x < PLAYER_X - 42) {
+                obs.cleared = true;
+                this._incrementCombo();
+                const isSlide = obs.type === 'overhead_laser';
+                const pts = 50 * this._getMultiplier();
+                this._score += pts;
+                this._particles.emitFloatingText(
+                    this._player.x + 12,
+                    this._player.y - (isSlide ? 56 : 86),
+                    isSlide ? `NICE SLIDE! +${pts}` : `NICE JUMP! +${pts}`,
+                    isSlide ? this._selectedTrack.theme.secondary : this._selectedTrack.theme.primary,
+                );
+            }
+
             if (obs.isOffscreenLeft() || obs.shattered) {
                 this._obstacles.splice(i, 1);
             }
