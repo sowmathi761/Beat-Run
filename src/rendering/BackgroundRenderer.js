@@ -47,6 +47,11 @@ export class BackgroundRenderer {
         // 3.5. Rhythm-themed synthwave sun & pulsing beat rings
         this._renderRhythmSun(ctx, theme, pulse);
 
+        // 3.8. Special kinetic speed lines during Level 4 finale
+        if (track.difficultyRating === 4 && !reducedMotion) {
+            this._renderSpeedLines(ctx, songTime, theme, pulse);
+        }
+
         // 4. Parallax skyline silhouette
         this._renderSkyline(ctx, songTime * track.scrollSpeed * 0.08, 120, 'rgba(10, 14, 34, 0.55)', 110);
         this._renderSkyline(ctx, songTime * track.scrollSpeed * 0.16, 85, 'rgba(8, 12, 28, 0.82)', 75);
@@ -117,6 +122,30 @@ export class BackgroundRenderer {
             const stripeY = cy + 6 + i * 16;
             const stripeH = 2.5 + i * 1.1;
             ctx.fillRect(cx - radius, stripeY, radius * 2, stripeH);
+        }
+        ctx.restore();
+    }
+
+    /**
+     * Kinetic neon speed-lines drawn across the sky during the final level.
+     * @param {CanvasRenderingContext2D} ctx
+     * @param {number} songTime
+     * @param {object} theme
+     * @param {number} pulse
+     */
+    _renderSpeedLines(ctx, songTime, theme, pulse) {
+        ctx.save();
+        ctx.strokeStyle = this._withAlpha(theme.accent, 0.14 + pulse * 0.18);
+        ctx.lineWidth = 1.6;
+        for (let i = 0; i < 12; i++) {
+            const y = 60 + ((i * 43) % (GROUND_Y - 120));
+            const speed = 640 + (i % 4) * 140;
+            const x = ((GAME_WIDTH - (songTime * speed + i * 190)) % (GAME_WIDTH + 220) + (GAME_WIDTH + 220)) % (GAME_WIDTH + 220) - 120;
+            const len = 60 + pulse * 45;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + len, y);
+            ctx.stroke();
         }
         ctx.restore();
     }
