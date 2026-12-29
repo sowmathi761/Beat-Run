@@ -67,6 +67,27 @@ const BUILTIN_TRACKS = [
         arpPattern: [0, 7, 10, 12, 15, 12, 10, 19],
         phrases: ['double-hop', 'dash-gate-drop', 'low-high-mix', 'rapid-sync', 'hyper-chain', 'orb-wave'],
     },
+    {
+        id: 'apex-reactor',
+        title: 'Apex Reactor',
+        subtitle: 'Final Overdrive Gauntlet',
+        bpm: 160,
+        durationBeats: 224,
+        difficulty: 'Final',
+        difficultyRating: 4,
+        scrollSpeed: 620,
+        theme: {
+            primary: '#ff3d6e',
+            secondary: '#b55cff',
+            accent: '#ffe156',
+            skyTop: '#160516',
+            skyBottom: '#2d0b33',
+            gridColor: 'rgba(181, 92, 255, 0.28)',
+        },
+        progression: [41, 48, 44, 46],
+        arpPattern: [0, 7, 12, 15, 19, 15, 12, 10],
+        phrases: ['rapid-sync', 'hyper-chain', 'apex-gauntlet', 'low-high-mix', 'apex-gauntlet'],
+    },
 ];
 
 export class TrackCatalog {
