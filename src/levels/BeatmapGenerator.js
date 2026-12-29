@@ -142,6 +142,22 @@ const PHRASE_TEMPLATES = {
             { beat: 7.5, yOffset: 56 },
         ],
     },
+    'hyper-chain': {
+        obstacles: [
+            { beat: 1.0, type: OBSTACLE_TYPES.SPIKE },
+            { beat: 2.75, type: OBSTACLE_TYPES.OVERHEAD_LASER, oscillateAmp: 14 },
+            { beat: 4.5, type: OBSTACLE_TYPES.DOUBLE_SPIKE, oscillateX: 10 },
+            { beat: 6.25, type: OBSTACLE_TYPES.OVERHEAD_LASER, oscillateAmp: 12 },
+            { beat: 7.75, type: OBSTACLE_TYPES.PULSE_GATE },
+        ],
+        orbs: [
+            { beat: 1.0, yOffset: 118 },
+            { beat: 2.75, yOffset: 24 },
+            { beat: 4.5, yOffset: 124 },
+            { beat: 6.25, yOffset: 24 },
+            { beat: 7.75, yOffset: 56 },
+        ],
+    },
 };
 
 export class BeatmapGenerator {

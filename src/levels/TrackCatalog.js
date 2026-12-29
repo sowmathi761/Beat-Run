@@ -65,7 +65,7 @@ const BUILTIN_TRACKS = [
         },
         progression: [40, 48, 43, 45],
         arpPattern: [0, 7, 10, 12, 15, 12, 10, 19],
-        phrases: ['double-hop', 'dash-gate-drop', 'low-high-mix', 'rapid-sync', 'orb-wave'],
+        phrases: ['double-hop', 'dash-gate-drop', 'low-high-mix', 'rapid-sync', 'hyper-chain', 'orb-wave'],
     },
 ];
 
