@@ -296,7 +296,11 @@ class BeatRunnerGame {
             const inSurge = (currentBeatPreview >= 64 && currentBeatPreview < 96)
                 || (currentBeatPreview >= 128 && currentBeatPreview < 160);
             if (inSurge) {
-                speedScale = this._selectedTrack.difficultyRating === 3 ? 1.12 : 1.08;
+                speedScale = this._selectedTrack.difficultyRating === 4
+                    ? 1.15
+                    : this._selectedTrack.difficultyRating === 3
+                        ? 1.12
+                        : 1.08;
             }
         }
         const activeScrollSpeed = this._selectedTrack.scrollSpeed * speedScale;
