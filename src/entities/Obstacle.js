@@ -47,7 +47,7 @@ export class Obstacle {
     /**
      * @param {{ beat: number, targetTime: number, type: string, hint?: string | null, oscillateAmp?: number, oscillateX?: number, oscillateSpeed?: number }} config
      */
-    constructor({ beat, targetTime, type, hint = null, oscillateAmp = 0, oscillateX = 0, oscillateSpeed = 4 }) {
+    constructor({ beat, targetTime, type, hint = null, oscillateAmp = 0, oscillateX = 0, oscillateSpeed = 4, isFinale = false }) {
         this.beat = beat;
         this.targetTime = targetTime;
         this.type = type;
@@ -65,6 +65,7 @@ export class Obstacle {
         this.oscillateAmp = oscillateAmp;
         this.oscillateX = oscillateX;
         this.oscillateSpeed = oscillateSpeed;
+        this.isFinale = isFinale;
 
         this.x = PLAYER_X + 2000;
         this.hit = false;
